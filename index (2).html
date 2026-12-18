@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Әскери дайындық саяхаты</title>
+<meta name="claude:search" content="Алғашқы әскери дайындық бойынша квиз-саяхат: 4 топ, 30 сұрақтық банктен кездейсоқ 10 сұрақ, таймер, 3 өмір, 50/50 көмек, әскери шен және қателерді қайталау. QR арқылы телефоннан өтеді.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--tx:#1d2a1f;--mu:#667066;--bd:#d9d6c8;--ok:#2e7d32;--no:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a16;--card:#222822;--tx:#eef2ec;--mu:#9aa49a;--bd:#3a423a;--ok:#66bb6a;--no:#ef5350}}
+:root[data-theme="dark"]{--bg:#161a16;--card:#222822;--tx:#eef2ec;--mu:#9aa49a;--bd:#3a423a;--ok:#66bb6a;--no:#ef5350}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+.mu{color:var(--mu);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.g{display:block;width:100%;margin:8px 0;padding:13px;border-radius:12px;border:2px solid;background:var(--card);font-size:17px;font-weight:600;text-align:left}
+.opt{display:block;width:100%;margin:8px 0;padding:13px;border-radius:10px;border:1px solid var(--bd);background:var(--card);text-align:left;font-size:16px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 20%,var(--card))}
+.opt.hid{visibility:hidden}
+.next{width:100%;padding:13px;border-radius:10px;border:0;background:var(--tx);color:var(--bg);font-weight:600;margin-top:8px}
+.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.path{display:flex;gap:4px;margin:6px 0}.st{flex:1;height:8px;border-radius:4px;background:var(--bd)}.st.d{background:var(--ok)}.st.x{background:var(--no)}.st.c{background:var(--tx)}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.chip{font-size:12px;padding:3px 8px;border-radius:12px;border:1px solid var(--bd);color:var(--mu)}.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.tw{height:10px;border-radius:5px;background:var(--bd);overflow:hidden;margin:8px 0}.tb{height:100%;width:100%;background:var(--ok)}
+.top{display:flex;justify-content:space-between;font-weight:600}
+.row{margin:9px 0}.bar{height:14px;border-radius:7px;margin-top:4px;transition:width .4s}
+.big{font-size:42px;font-weight:700;text-align:center;margin:6px 0}
+.shake{animation:sh .4s}.pulse{animation:pu .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pu{50%{transform:scale(1.03)}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// [сұрақ,[дұрыс,қате1,қате2,қате3],түсініктеме]; тақырып: T(i)
+var Q=[
+["АК-74 автоматының стандартты магазині қанша патронға арналған?",["30","20","40","45"],"Стандартты АК-74 магазині 30 патронға арналған."],
+["АК-74 автоматынан атылған оқтың бастапқы жылдамдығы шамамен қанша?",["900 м/с","715 м/с","600 м/с","1200 м/с"],"АК-74 оғының бастапқы жылдамдығы шамамен 900 м/с."],
+["АК-74 автоматының калибрі қандай?",["5,45 мм","7,62 мм","9 мм","12,7 мм"],"АК-74 5,45 мм патронын қолданады."],
+["Қаруды қауіпсіздік үшін кімге бағыттауға болмайды?",["Адамға, тіпті зарядсыз болса да","Нысанаға","Жерге","Қауіпсіз бағытқа"],"Қаруды ешқашан адамға бағыттамайды: «зарядсыз» қару да қауіпті болуы мүмкін."],
+["Қолға алынған қаруды қандай деп есептеу керек?",["Әрқашан зарядталған","Зарядсыз","Сақтандырғышта тұрса қауіпсіз","Бөгде адам берсе қауіпсіз"],"Қауіпсіздік қағидасы: қару әрқашан зарядталған деп есептеледі."],
+["Автоматты бөлшектеуді бастамас бұрын не істеу керек?",["Магазинді ажыратып, қаруды тексеру","Бірден затворды алу","Газ түтікшесін алу","Тазалау майын жағу"],"Алдымен магазинді ажыратып, патронник бос екеніне көз жеткізеді."],
+["«Смирно» командасы қазақша қалай айтылады?",["Тік тұр!","Еркін тұр!","Оңға бұрыл!","Адымда!"],"«Смирно» — «Тік тұр!»."],
+["«Вольно» командасы қазақша қалай айтылады?",["Еркін тұр!","Тік тұр!","Тоқта!","Солға бұрыл!"],"«Вольно» — «Еркін тұр!»: сапта еркін тұруға рұқсат."],
+["Сап адымымен жүргенде қимыл қарқыны қандай?",["Минутына 110–120 адым","Минутына 60–70 адым","Минутына 150–160 адым","Минутына 180–200 адым"],"Сап адымының қарқыны минутына 110–120 адым."],
+["Сап командасы қандай бөліктерден тұрады?",["Ескерту және орындау бөлігі","Тек бір сөзден","Сұрақ және жауап бөлігі","Үш бірдей бөліктен"],"Команда ескерту бөлігінен және орындау бөлігінен тұрады."],
+["Веналық қан кету кезінде қан қандай болады?",["Қою қызыл, біркелкі баяу ағады","Ашық қызыл, лықсып атқылайды","Ашық қызыл, тамшылап ағады","Түссіз, сұйық болады"],"Веналық қан қою қызыл, баяу ағады; артериялық қан лықсып атқылайды."],
+["Қыс мезгілінде жгутты ең көбі қанша уақытқа салуға болады?",["30 минут","1 сағат","2 сағат","15 минут"],"Суықта жгутты 30 минуттан артық ұстамайды: ұлпа тез зақымданады."],
+["Жазда жгутты ең көбі қанша уақытқа салуға болады?",["1 сағат","30 минут","3 сағат","5 сағат"],"Жазда жгутты 1 сағаттан артық қалдыруға болмайды."],
+["Артериядан қан кеткенде жгутты қайда салады?",["Жарадан жоғары, жүрекке жақын жерге","Жарадан төмен","Дәл жараның үстіне","Қолдың басына"],"Жгут жарадан жоғары салынып, қан ағысын жүрек жағынан тоқтатады."],
+["Ересек адамға жүректі уқалау мен жасанды тыныс беру қатынасы қандай?",["30 басу және 2 дем","15 басу және 1 дем","5 басу және 1 дем","2 басу және 30 дем"],"Ересекке 30 басу мен 2 дем беріледі."],
+["Жүректі жанама уқалау кезінде басу жиілігі қандай?",["Минутына 100–120","Минутына 40–60","Минутына 60–80","Минутына 150–180"],"Тиімді жиілік — минутына 100–120 басу."],
+["Сынған аяқ-қолға шина салғанда нені бекіту керек?",["Сынықтан жоғары және төмен екі буынды","Тек сынған жердің өзін","Тек жақын буынды","Бүкіл денені"],"Екі көрші буынды бекіту сынықтың қозғалуына жол бермейді."],
+["Күйген жерді алғашқы көмекте қалай салқындатады?",["Ағын суық сумен 10–20 минут","Мұзбен","Майлап","Спиртпен"],"Ағын су күйікті салқындатып, тереңдеп кетуін азайтады."],
+["Мұрыннан қан кеткенде не істейді?",["Басты сәл алға еңкейтіп, мұрынды қысады","Басты артқа шалқайтады","Жатқызып аяғын көтереді","Мұрынға мақта тығады"],"Басты алға еңкейткенде қан тамаққа ағып кетпейді."],
+["Естен танған, бірақ тыныс алып жатқан адамды қалай жатқызады?",["Бүйіріне (тұрақты қалыпта)","Шалқасынан","Етпетінен","Отырғызады"],"Бүйірге жатқызса, тілі кептелмейді, құсық тыныс жолына түспейді."],
+["Иондаушы сәулелердің қайсысы ең терең өтеді?",["Гамма-сәулелер","Альфа-бөлшектер","Бета-бөлшектер","Бәрі бірдей"],"Гамма-сәулелер ең өтімді; альфа-бөлшектерді қағаз да тоқтатады."],
+["Зарин улағыш заты қай топқа жатады?",["Жүйке-паралитикалық әсерлі","Терісі іріңдетуші әсерлі","Тұншықтырғыш әсерлі","Жалпы улы әсерлі"],"Зарин — жүйке жүйесіне әсер ететін жүйке-паралитикалық зат."],
+["«Назар аударыңыз, барлығы!» сигналы берілсе не істейді?",["Радио немесе теледидар қосып хабарды тыңдайды","Үйден тез шығып кетеді","Терезені ашады","Хабарды елемейді"],"Қауіп туралы ақпарат радио мен теледидар арқылы беріледі."],
+["Хлор ауадан ауыр. Хлор қаупінде қайда қашу керек?",["Биік жерге","Жертөлеге","Аңғарға","Төмен жерге"],"Хлор төмен жерге жиналады, сондықтан биікке көтеріледі."],
+["Төтенше жағдайда бірыңғай жедел нөмір қандай?",["112","101","555","333"],"112 — бірыңғай құтқару нөмірі."],
+["ҚР Қарулы Күштері қай күні құрылды?",["1992 жылы 7 мамыр","1991 жылы 16 желтоқсан","1995 жылы 30 тамыз","1993 жылы 7 мамыр"],"7 мамыр — Қарулы Күштер құрылған күн, Отан қорғаушы күні."],
+["Қарулы Күштердің Жоғарғы Бас Қолбасшысы кім?",["Қазақстан Республикасының Президенті","Қорғаныс министрі","Бас штаб бастығы","Премьер-министр"],"Жоғарғы Бас Қолбасшы — Президент."],
+["Міндетті әскери қызметке шақыру жасы қандай?",["18-ден 27 жасқа дейін","16-дан 20 жасқа дейін","20-дан 35 жасқа дейін","25-тен 40 жасқа дейін"],"Шақыру жасы — 18 бен 27 аралығы."],
+["Қазақстанда мерзімді әскери қызметтің ұзақтығы қанша?",["12 ай","6 ай","18 ай","24 ай"],"Мерзімді қызмет — 12 ай."],
+["Қазақстанның Әскери-теңіз күштері қай суда орналасқан?",["Каспий теңізінде","Арал теңізінде","Қара теңізде","Балқаш көлінде"],"Әскери-теңіз күштері Каспий теңізінде, Ақтау базасында."]
+];
+var TOP=["🎯 Атыс алаңы","🥾 Плац","🩹 Медпункт","☢️ Полигон","🏠 Казарма"];
+function T(i){return i<6?0:i<10?1:i<20?2:i<25?3:4}
+var C=["#c0392b","#2471a3","#b9770e","#27ae60"];
+var RANKS=[[1150,"🎖️ Полковник"],[800,"⭐ Лейтенант"],[400,"🔰 Сержант"],[0,"🪖 Қатардағы жауынгер"]];
+var app=document.getElementById("app"),tm=null,ac=null;
+var NAME="",st={},board=null,db=null,uid=null,unsub=null,isOwn=false;
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function beep(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type=ok?"sine":"sawtooth";o.frequency.value=ok?880:180;g.gain.value=.08;o.start();o.stop(ac.currentTime+(ok?.15:.3))}catch(e){}}
+
+function start(){
+  clearInterval(tm);app.textContent="";
+  app.appendChild(el("h1",0,"🎖️ Әскери дайындық саяхаты"));
+  app.appendChild(el("p","mu","30 сұрақтық банктен 10 кездейсоқ сұрақ. 30 секунд, 3 өмір, 1 көмек. Аты-жөніңді жазып, тобыңды таңда!"));
+  var ni=document.createElement("input");ni.placeholder="Аты-жөні (мысалы: Асель Серікқызы)";ni.maxLength=40;ni.value=NAME;
+  ni.style.cssText="width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin:6px 0";app.appendChild(ni);
+  C.forEach(function(c,k){
+    var b=el("button","g",(k+1)+"-топ");b.style.borderColor=c;b.style.color=c;
+    b.onclick=function(){var v=ni.value.trim();if(!v){ni.focus();ni.style.borderColor="var(--no)";return}NAME=v;begin(k)};app.appendChild(b);
+  });
+  var c=el("div","card");c.id="boardBox";app.appendChild(c);drawBoard();
+}
+function begin(g){
+  st={g:g,i:0,score:0,lives:3,hint:true,mode:"play",wrong:[],ok:0,ids:shuffle(Q.map(function(_,n){return n})).slice(0,10)};ask();
+}
+function ask(){
+  clearInterval(tm);
+  var ids=st.ids;
+  if(st.i>=ids.length||(st.mode=="play"&&st.lives<=0))return finish();
+  var rev=st.mode=="rev",q=Q[ids[st.i]],opts=shuffle(q[1]),done=false,t0=Date.now(),Tm=30000,btns=[];
+  app.textContent="";
+  var top=el("div","top"),a=el("span",0,(st.g+1)+"-топ"+(rev?" · қайталау":" · "+st.score+" ұпай"));a.style.color=C[st.g];
+  top.appendChild(a);top.appendChild(el("span",0,rev?"":"❤️".repeat(Math.max(0,st.lives))));app.appendChild(top);
+  var p=el("div","path");ids.forEach(function(id,n){p.appendChild(el("div","st"+(n<st.i?(st.wrong.indexOf(id)>=0?" x":" d"):n==st.i?" c":"")))});app.appendChild(p);
+  var ch=el("div","chips");TOP.forEach(function(n,k){ch.appendChild(el("span","chip"+(k==T(ids[st.i])?" on":""),n))});app.appendChild(ch);
+  var c=el("div","card");c.appendChild(el("h1",0,q[0]));app.appendChild(c);
+  var tb;if(!rev){var w=el("div","tw");tb=el("div","tb");w.appendChild(tb);app.appendChild(w)}
+  var hb=null;
+  function end(pick){
+    if(done)return;done=true;clearInterval(tm);
+    var good=!!pick&&pick.textContent===q[1][0];
+    btns.forEach(function(b){b.disabled=true;if(b.textContent===q[1][0])b.classList.add("ok")});
+    if(hb)hb.remove();
+    if(good){c.classList.add("pulse");if(!rev){st.ok++;st.score+=100+Math.round(50*Math.max(0,Tm-(Date.now()-t0))/Tm)}}
+    else{if(pick)pick.classList.add("no","shake");if(!rev){st.lives--;st.wrong.push(ids[st.i])}}
+    beep(good);
+    app.appendChild(el("div","card",(pick||good?"":"⏰ Уақыт бітті. ")+"💡 "+q[2]));
+    var n=el("button","next",st.i+1<ids.length&&(rev||st.lives>0)?"Келесі →":"Нәтиже");
+    n.onclick=function(){st.i++;ask()};app.appendChild(n);
+  }
+  opts.forEach(function(o){var b=el("button","opt",o);b.onclick=function(){end(b)};btns.push(b);app.appendChild(b)});
+  if(!rev){
+    tm=setInterval(function(){var l=Tm-(Date.now()-t0);tb.style.width=Math.max(0,l/Tm*100)+"%";if(l<=0)end(null)},100);
+    if(st.hint){hb=el("button","next alt","💡 50/50 көмек (1 рет)");hb.onclick=function(){
+      st.hint=false;hb.remove();hb=null;var k=0;
+      btns.forEach(function(b){if(k<2&&b.textContent!==q[1][0]){b.classList.add("hid");b.disabled=true;k++}});
+    };app.appendChild(hb)}
+  }
+}
+function finish(){
+  clearInterval(tm);app.textContent="";
+  if(st.mode=="rev"){
+    app.appendChild(el("h1",0,"✅ Қайталау аяқталды"));
+    var b0=el("button","next","Басына қайту");b0.onclick=start;app.appendChild(b0);return;
+  }
+  var rk=RANKS.find(function(r){return st.score>=r[0]})[1];
+  app.appendChild(el("h1",0,st.lives<=0?"💔 Өмір таусылды":"🏁 Саяхат аяқталды!"));
+  var c=el("div","card"),m=el("div","mu",NAME+" · "+(st.g+1)+"-топ · дұрыс жауап: "+st.ok+" / "+st.ids.length);m.style.color=C[st.g];
+  c.appendChild(m);c.appendChild(el("div","big",st.score+" ұпай"));c.appendChild(el("div","big",rk));app.appendChild(c);
+  var bx=el("div","card");bx.id="boardBox";app.appendChild(bx);drawBoard();save();sheet();
+  if(st.wrong.length){var r=el("button","next","🔁 Қателерді қайталау ("+st.wrong.length+")");
+    r.onclick=function(){st.mode="rev";st.ids=st.wrong.slice();st.i=0;ask()};app.appendChild(r)}
+  var b=el("button","next alt","Басына қайту");b.onclick=start;app.appendChild(b);
+}
+var SHEET_URL="https://script.google.com/macros/s/AKfycbxOM0h7Em2KXVatjpz-cGRd8XsE-mhOO9IqV6NiHXLwrv8Pq9djyZ4yTBJYuk6IzufSzQ/exec";
+function sheet(){
+  try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({name:NAME,group:st.g+1,score:st.score,correct:st.ok,rank:RANKS.find(function(r){return st.score>=r[0]})[1]})}).catch(function(){})}catch(e){}
+}
+function save(){
+  if(!db||!uid)return;
+  try{db.collection("results").doc(uid).set({g:st.g,score:st.score,t:Date.now()}).catch(function(){})}catch(e){}
+}
+function drawBoard(){
+  var bx=document.getElementById("boardBox");if(!bx)return;
+  bx.textContent="";bx.appendChild(el("b",0,"Топтардың орташа ұпайы"));
+  if(!board){bx.appendChild(el("div","mu","Жалпы есеп қазір қолжетімсіз. Өз ұпайың жоғарыда көрсетілген."));admin(bx);return}
+  var av=board.map(function(x){return x.n?Math.round(x.s/x.n):0}),mx=Math.max.apply(null,av.concat([1]));
+  C.forEach(function(c,k){
+    var r=el("div","row");r.appendChild(el("span",0,(k+1)+"-топ: "+av[k]+" ("+board[k].n+" адам)"));
+    var b=el("div","bar");b.style.width=Math.round(av[k]/mx*100)+"%";b.style.minWidth="6px";b.style.background=c;r.appendChild(b);bx.appendChild(r);
+  });
+  admin(bx);
+}
+function admin(bx){
+  if(!isOwn||!db)return;
+  var b=el("button","next","🗑️ Нәтижені нөлдеу (мұғалімге)");
+  b.onclick=function(){
+    bx.textContent="";bx.appendChild(el("p",0,"Барлық топтың ұпайы өшеді. Растайсыз ба?"));
+    var y=el("button","next","Иә, нөлдеу"),n=el("button","next alt","Жоқ, қалдыру");
+    y.onclick=async function(){
+      y.disabled=true;
+      try{var s=await db.collection("results").get();await Promise.all(s.docs.map(function(d){return db.collection("results").doc(d.id).delete()}))}catch(e){}
+      drawBoard();
+    };
+    n.onclick=drawBoard;bx.appendChild(y);bx.appendChild(n);
+  };
+  bx.appendChild(b);
+}
+function listen(){
+  if(unsub||!db)return;
+  unsub=db.collection("results").onSnapshot(function(snap){
+    var b=C.map(function(){return{s:0,n:0}});
+    snap.docs.forEach(function(d){var v=d.data();if(v&&b[v.g]){b[v.g].s+=Number(v.score)||0;b[v.g].n++}});
+    board=b;drawBoard();
+  },function(){});
+}
+start();
+(async function(){
+  try{
+    var u=await claude.use("user");uid=u?await u.id():null;
+    isOwn=u?await u.isOwner():false;
+    db=await claude.use("db");
+    drawBoard();
+    if(db&&uid)listen();
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
